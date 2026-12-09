@@ -1,140 +1,200 @@
-<!DOCTYPE html>
+<!doctype html>
+
 <html lang="nl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#173b60">
-
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
-  <link rel="icon" type="image/png" href="./icons/icon-192.png">
-
-  <title>Paris Explorer – Musée du Louvre</title>
-  <link rel="stylesheet" href="css/style.css">
-</head>
-<body>
-  <header class="site-header">
-    <div class="container">
-      <p class="eyebrow">Paris Explorer</p>
-      <h1>Musée du Louvre</h1>
-      <p class="slogan">Van koninklijk paleis tot 's werelds beroemdste kunstmuseum aan de Seine.</p>
-    </div>
-  </header>
-
-  <main class="container main-content">
-    <!-- Introductie en afbeelding -->
-    <section class="card intro-section" aria-labelledby="intro-titel">
-      <div class="intro-text">
-        <h2 id="intro-titel">Introductie</h2>
-        <p>
-          Het Musée du Louvre ligt in het hart van Parijs en is een van de grootste en meest bezochte musea ter wereld.
-          Oorspronkelijk diende het gebouw als een middeleeuwse vesting en later als koninklijk residentiepaleis.
-          Vandaag bewonder je er duizenden kunstwerken, waaronder de Mona Lisa en de Venus van Milo.
-          Met de iconische glazen piramide op de binnenplaats combineert het museum historische grandeur met moderne architectuur.
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link href="./manifest.json" rel="manifest" />
+    <meta content="#173b60" name="theme-color" />
+    <link href="./icons/apple-touch-icon.png" rel="apple-touch-icon" />
+    <link href="./icons/icon-192.png" rel="icon" type="image/png" />
+    <title>Paris Explorer – Musée du Louvre</title>
+    <link href="css/style.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <div aria-label="Taal / Langue" class="language-switch" role="group">
+          <button
+            aria-pressed="true"
+            data-language="nl"
+            lang="nl"
+            type="button"
+          >
+            NL</button
+          ><button
+            aria-pressed="false"
+            data-language="fr"
+            lang="fr"
+            type="button"
+          >
+            FR
+          </button>
+        </div>
+        <p class="eyebrow">Paris Explorer</p>
+        <h1>Musée du Louvre</h1>
+        <p class="slogan" data-i18n="slogan">
+          Van koninklijk paleis tot 's werelds beroemdste kunstmuseum aan de
+          Seine.
         </p>
-
-        <button type="button" id="ontdek-meer-btn" class="btn-primary" aria-expanded="false" aria-controls="extra-info">
-          Ontdek meer
-        </button>
-
-        <div id="extra-info" class="extra-info hidden">
-          <p>
-            Wist je dat het Louvre zo gigantisch is dat je er weken zou kunnen rondlopen als je elk kunstwerk één minuut bekijkt?
-            Bovendien bevinden zich onder de glazen piramide uitgebreide ondergrondse galerijen en toegangspunten die de bezoekersstromen helpen spreiden.
+      </div>
+    </header>
+    <main class="container main-content">
+      <!-- Introductie en afbeelding -->
+      <section aria-labelledby="intro-titel" class="card intro-section">
+        <div class="intro-text">
+          <h2 data-i18n="introTitle" id="intro-titel">Introductie</h2>
+          <p data-i18n="intro">
+            Het Musée du Louvre ligt in het hart van Parijs en is een van de
+            grootste en meest bezochte musea ter wereld. Oorspronkelijk diende
+            het gebouw als een middeleeuwse vesting en later als koninklijk
+            residentiepaleis. Vandaag bewonder je er duizenden kunstwerken,
+            waaronder de Mona Lisa en de Venus van Milo. Met de iconische glazen
+            piramide op de binnenplaats combineert het museum historische
+            grandeur met moderne architectuur.
+          </p>
+          <button
+            aria-controls="extra-info"
+            aria-expanded="false"
+            class="btn-primary"
+            id="ontdek-meer-btn"
+            type="button"
+          >
+            Ontdek meer
+          </button>
+          <div class="extra-info hidden" id="extra-info">
+            <p data-i18n="extra">
+              Wist je dat het Louvre zo gigantisch is dat je er weken zou kunnen
+              rondlopen als je elk kunstwerk één minuut bekijkt? Bovendien
+              bevinden zich onder de glazen piramide uitgebreide ondergrondse
+              galerijen en toegangspunten die de bezoekersstromen helpen
+              spreiden.
+            </p>
+          </div>
+        </div>
+        <figure class="intro-media">
+          <img
+            alt="De glazen piramide en historische vleugels van het Musée du Louvre in Parijs"
+            data-i18n-alt="imageAlt"
+            src="pictures/louvre.jpeg"
+          />
+          <figcaption data-i18n="caption">
+            De glazen piramide op de Cour Napoléon.
+          </figcaption>
+        </figure>
+      </section>
+      <!-- Grid-lay-out voor praktische info, luistergids en checklist -->
+      <div class="grid-layout">
+        <!-- Praktische informatie -->
+        <section aria-labelledby="praktisch-titel" class="card">
+          <h2 data-i18n="practical" id="praktisch-titel">
+            Praktische informatie
+          </h2>
+          <ul class="info-list">
+            <li>
+              <strong data-i18n="label0">Adres:</strong>
+              <span data-i18n="info0"
+                >Rue de Rivoli, 75001 Parijs, Frankrijk</span
+              >
+            </li>
+            <li>
+              <strong data-i18n="label1">Bereikbaarheid:</strong>
+              <span data-i18n="info1"
+                >Metrostation Palais Royal – Musée du Louvre (lijnen 1 en
+                7).</span
+              >
+            </li>
+            <li>
+              <strong data-i18n="label2">Openingsuren:</strong>
+              <span data-i18n="info2"
+                >Meestal dagelijks geopend (vaak gesloten op dinsdag);
+                controleer vooraf de actuele uren.</span
+              >
+            </li>
+            <li>
+              <strong data-i18n="label3">Bezoekadvies:</strong>
+              <span data-i18n="info3"
+                >Reserveer vooraf een tijdslot, draag comfortabele schoenen en
+                voorzie voldoende tijd voor de veiligheidscontrole.</span
+              >
+            </li>
+          </ul>
+          <p class="disclaimer">
+            <em data-i18n="warning"
+              >Let op: openingsuren, tarieven en toegangsvoorwaarden kunnen op
+              elk moment wijzigen.</em
+            >
+          </p>
+        </section>
+        <!-- Luistergids -->
+        <section aria-labelledby="audio-titel" class="card">
+          <h2 data-i18n="audioTitle" id="audio-titel">Luistergids</h2>
+          <p data-i18n="audioIntro">
+            Zet je oortjes of hoofdtelefoon op en beluister dit korte
+            audiofragment met achtergrond en tips voor je bezoek aan het Louvre.
+          </p>
+          <div class="audio-wrapper">
+            <audio controls="" preload="metadata">
+              <source src="audio/louvre.mp3" type="audio/mpeg" />
+              <span data-i18n="audioFallback"
+                >Je browser ondersteunt het audio-element niet.</span
+              >
+            </audio>
+          </div>
+        </section>
+      </div>
+      <!-- Bezoek-checklist -->
+      <section aria-labelledby="checklist-titel" class="card checklist-section">
+        <div class="checklist-header">
+          <h2 data-i18n="checkTitle" id="checklist-titel">Bezoek-checklist</h2>
+          <p aria-live="polite" class="status-badge" id="checklist-status">
+            0 van 4 klaar
           </p>
         </div>
-      </div>
-
-      <figure class="intro-media">
-        <img src="pictures/louvre.jpeg" alt="De glazen piramide en historische vleugels van het Musée du Louvre in Parijs">
-        <figcaption>De glazen piramide op de Cour Napoléon.</figcaption>
-      </figure>
-    </section>
-
-    <!-- Grid-lay-out voor praktische info, luistergids en checklist -->
-    <div class="grid-layout">
-      <!-- Praktische informatie -->
-      <section class="card" aria-labelledby="praktisch-titel">
-        <h2 id="praktisch-titel">Praktische informatie</h2>
-        <ul class="info-list">
+        <p class="checklist-intro" data-i18n="checkIntro">
+          Vink de punten aan terwijl je je bezoek voorbereidt of ter plaatse
+          afrondt:
+        </p>
+        <ul class="checklist">
           <li>
-            <strong>Adres:</strong> Rue de Rivoli, 75001 Parijs, Frankrijk
+            <label class="checkbox-label">
+              <input class="checklist-item" type="checkbox" />
+              <span data-i18n="check0">Ticket of reservatie gecontroleerd</span>
+            </label>
           </li>
           <li>
-            <strong>Bereikbaarheid:</strong> Metrostation Palais Royal – Musée du Louvre (lijnen 1 en 7).
+            <label class="checkbox-label">
+              <input class="checklist-item" type="checkbox" />
+              <span data-i18n="check1"
+                >Route met de metro of te voet bekeken</span
+              >
+            </label>
           </li>
           <li>
-            <strong>Openingsuren:</strong> Meestal dagelijks geopend (vaak gesloten op dinsdag); controleer vooraf de actuele uren.
+            <label class="checkbox-label">
+              <input class="checklist-item" type="checkbox" />
+              <span data-i18n="check2"
+                >Geluidsfragment (luistergids) beluisterd</span
+              >
+            </label>
           </li>
           <li>
-            <strong>Bezoekadvies:</strong> Reserveer vooraf een tijdslot, draag comfortabele schoenen en voorzie voldoende tijd voor de veiligheidscontrole.
+            <label class="checkbox-label">
+              <input class="checklist-item" type="checkbox" />
+              <span data-i18n="check3"
+                >Favoriete zalen of kunstwerken aangeduid</span
+              >
+            </label>
           </li>
         </ul>
-        <p class="disclaimer">
-          <em>Let op: openingsuren, tarieven en toegangsvoorwaarden kunnen op elk moment wijzigen.</em>
-        </p>
       </section>
-
-      <!-- Luistergids -->
-      <section class="card" aria-labelledby="audio-titel">
-        <h2 id="audio-titel">Luistergids</h2>
-        <p>
-          Zet je oortjes of hoofdtelefoon op en beluister dit korte audiofragment met achtergrond en tips voor je bezoek aan het Louvre.
-        </p>
-        <div class="audio-wrapper">
-          <audio controls preload="metadata">
-            <source src="audio/louvre.mp3" type="audio/mpeg">
-            Je browser ondersteunt het audio-element niet.
-          </audio>
-        </div>
-      </section>
-    </div>
-
-    <!-- Bezoek-checklist -->
-    <section class="card checklist-section" aria-labelledby="checklist-titel">
-      <div class="checklist-header">
-        <h2 id="checklist-titel">Bezoek-checklist</h2>
-        <p id="checklist-status" class="status-badge" aria-live="polite">0 van 4 klaar</p>
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <p><strong data-i18n="name">Naam:</strong> [xx xxxx]</p>
+        <p><strong data-i18n="class">Klas:</strong> 5ADB</p>
       </div>
-      <p class="checklist-intro">Vink de punten aan terwijl je je bezoek voorbereidt of ter plaatse afrondt:</p>
-
-      <ul class="checklist">
-        <li>
-          <label class="checkbox-label">
-            <input type="checkbox" class="checklist-item">
-            <span>Ticket of reservatie gecontroleerd</span>
-          </label>
-        </li>
-        <li>
-          <label class="checkbox-label">
-            <input type="checkbox" class="checklist-item">
-            <span>Route met de metro of te voet bekeken</span>
-          </label>
-        </li>
-        <li>
-          <label class="checkbox-label">
-            <input type="checkbox" class="checklist-item">
-            <span>Geluidsfragment (luistergids) beluisterd</span>
-          </label>
-        </li>
-        <li>
-          <label class="checkbox-label">
-            <input type="checkbox" class="checklist-item">
-            <span>Favoriete zalen of kunstwerken aangeduid</span>
-          </label>
-        </li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-content">
-      <p><strong>Naam:</strong> [xx xxxx]</p>
-      <p><strong>Klas:</strong> 5ADB</p>
-    </div>
-  </footer>
-
-  <script src="js/script.js"></script>
-</body>
+    </footer>
+    <script src="js/script.js"></script>
+  </body>
 </html>

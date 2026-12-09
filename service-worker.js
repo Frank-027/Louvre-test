@@ -3,7 +3,7 @@
 // ========================================
 
 const CACHE_PREFIX = "paris-louvre-";
-const CACHE_NAME = CACHE_PREFIX + "v3";
+const CACHE_NAME = CACHE_PREFIX + "v4";
 
 // Bestanden die offline beschikbaar moeten zijn
 const FILES_TO_CACHE = [
@@ -31,7 +31,7 @@ self.addEventListener("install", (event) => {
         caches.open(CACHE_NAME)
             .then((cache) => {
                 console.log("Bestanden opslaan in cache");
-                return cache.addAll(FILES_TO_CACHE);
+                return cache.addAll(FILES_TO_CACHE.map(url => new Request(url, { cache: "reload" })));
             })
             .then(() => self.skipWaiting())
     );
