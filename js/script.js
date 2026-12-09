@@ -1,0 +1,44 @@
+// Wacht tot de volledige DOM geladen is
+document.addEventListener("DOMContentLoaded", function() {
+  // 1. Interactie: 'Ontdek meer'-knop
+  const ontdekMeerBtn = document.getElementById("ontdek-meer-btn");
+  const extraInfoBox = document.getElementById("extra-info");
+
+  if (ontdekMeerBtn && extraInfoBox) {
+    ontdekMeerBtn.addEventListener("click", () => {
+      extraInfoBox.classList.toggle("hidden");
+
+      const isZichtbaar = !extraInfoBox.classList.contains("hidden");
+      ontdekMeerBtn.setAttribute("aria-expanded", String(isZichtbaar));
+      ontdekMeerBtn.textContent = isZichtbaar ? "Verberg extra info" : "Ontdek meer";
+    });
+  }
+
+  // 2. Interactie: Bezoek-checklist en dynamische teller
+  const checkboxes = document.querySelectorAll(".checklist-item");
+  console.log( checkboxes);
+  const statusVeld = document.getElementById("checklist-status");
+
+  function updateChecklistTeller() {
+    if (!statusVeld) return;
+
+    const totaal = checkboxes.length;
+    let aangevinktAantal = 0;
+
+    checkboxes.forEach((box) => {
+      if (box.checked) {
+        aangevinktAantal += 1;
+      }
+    });
+
+    statusVeld.textContent = `${aangevinktAantal} van ${totaal} klaar`;
+  }
+
+  // Koppel een change-event aan elke checkbox
+  checkboxes.forEach((box) => {
+    box.addEventListener("change", updateChecklistTeller);
+  });
+
+  // Zet de teller meteen juist bij het laden van de pagina
+  updateChecklistTeller();
+});
