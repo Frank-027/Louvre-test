@@ -42,3 +42,21 @@ document.addEventListener("DOMContentLoaded", function() {
   // Zet de teller meteen juist bij het laden van de pagina
   updateChecklistTeller();
 });
+
+// ========================================
+// Registratie Service Worker
+// ========================================
+
+if ("serviceWorker" in navigator) {
+
+    navigator.serviceWorker.register("./service-worker.js")
+
+        .then((registration) => {
+            console.log("Service worker geregistreerd");
+            console.log("Scope:", registration.scope);
+        })
+
+        .catch((error) => {
+            console.error("Registratie mislukt:", error);
+        });
+}
