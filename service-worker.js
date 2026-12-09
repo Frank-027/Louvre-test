@@ -3,7 +3,7 @@
 // ========================================
 
 const CACHE_PREFIX = "paris-louvre-";
-const CACHE_NAME = CACHE_PREFIX + "v2";
+const CACHE_NAME = CACHE_PREFIX + "v3";
 
 // Bestanden die offline beschikbaar moeten zijn
 const FILES_TO_CACHE = [

@@ -19,6 +19,8 @@ document.addEventListener("DOMContentLoaded", function() {
   console.log( checkboxes);
   const statusVeld = document.getElementById("checklist-status");
 
+  const STORAGE_KEY = "paris-louvre-checklist";
+
   function updateChecklistTeller() {
     if (!statusVeld) return;
 
@@ -34,12 +36,32 @@ document.addEventListener("DOMContentLoaded", function() {
     statusVeld.textContent = `${aangevinktAantal} van ${totaal} klaar`;
   }
 
-  // Koppel een change-event aan elke checkbox
+  function bewaarChecklist() {
+    const checklistStatus = Array.from(checkboxes).map((box) => box.checked);
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(checklistStatus));
+  }
+
+  function herstelChecklist() {
+    const opgeslagenData = localStorage.getItem(STORAGE_KEY);
+    if ( opgeslagenData === null ) return;
+
+    const checklistStatus = JSON.parse(opgeslagenData);
+
+    checkboxes.forEach((box, index) => {
+      box.checked = checklistStatus[index] === true;
+    });
+  }
+
   checkboxes.forEach((box) => {
-    box.addEventListener("change", updateChecklistTeller);
+    box.addEventListener("change", () => {
+      updateChecklistTeller();
+      bewaarChecklist();
+    });
   });
 
   // Zet de teller meteen juist bij het laden van de pagina
+  herstelChecklist();
   updateChecklistTeller();
 });
 
