@@ -1,4 +1,10 @@
 /* Basisinstellingen voor de pagina */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 html {
   font-size: 16px;
 }
@@ -268,5 +274,33 @@ audio {
 
   .grid-layout {
     grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 600px) {
+
+  .site-header {
+    padding: 24px 0;
+    margin-bottom: 20px;
+  }
+
+  .site-header h1 {
+    font-size: 26px;
+  }
+
+  .slogan {
+    font-size: 15px;
+  }
+
+  .site-footer {
+    padding: 16px 0;
+    font-size: 13px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 }
